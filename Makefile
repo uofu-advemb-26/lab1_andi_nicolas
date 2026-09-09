@@ -1,9 +1,17 @@
 CPP=$(PICO_TOOLCHAIN_PATH)/bin/arm-none-eabi-cpp
+CC=$(PICO_TOOLCHAIN_PATH)/bin/arm-none-eabi-gcc
+AS=$(PICO_TOOLCHAIN_PATH)/bin/arm-none-eabi-as
 
-main.i: main.c
-	$(CPP) main.c > main.i
+%.i: %.c
+	$(CPP) $< > $@
+
+%.o: %.s
+	$(AS) $< -o $@
+
+%.s: %.i
+	$(CC) -S $< -o $@
 
 clean:
-	rm -f main.i hello.txt
+	rm -f *.i *.s *.o
 
 .PHONY: clean
