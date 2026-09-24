@@ -23,6 +23,6 @@ hello.txt:
 	$(CC) -S $< -o $@
 
 clean:
-	rm -f *.i *.s *.o *.elf
+	rm -f *.i *.s *.o *.elf *.txt
 
 .PHONY: clean all
