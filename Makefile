@@ -20,6 +20,6 @@ firmware.elf: $(OBJS)
 	$(CC) -S $< -o $@
 
 clean:
-	rm -f *.i *.s *.o firmware.elf
+	rm -f *.i *.s *.o *.elf
 
 .PHONY: clean all
