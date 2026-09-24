@@ -10,6 +10,9 @@ all: firmware.elf
 firmware.elf: $(OBJS)
 	$(LD) -o $@ $^
 
+hello.txt:
+	echo "hello world!" > hello.txt
+
 %.i: %.c
 	$(CPP) $< > $@
 
