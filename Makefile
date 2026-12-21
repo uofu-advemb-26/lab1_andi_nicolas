@@ -10,6 +10,9 @@ all: firmware.elf
 firmware.elf: $(OBJS)
 	$(LD) -o $@ $^
 
+hello.txt:
+	echo "hello world!" > hello.txt
+
 %.i: %.c
 	$(CPP) $< > $@
 
@@ -20,6 +23,6 @@ firmware.elf: $(OBJS)
 	$(CC) -S $< -o $@
 
 clean:
-	rm -f *.i *.s *.o firmware.elf
+	rm -f *.i *.s *.o *.elf *.txt
 
 .PHONY: clean all
